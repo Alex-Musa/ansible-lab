@@ -1,0 +1,9 @@
+- name: Test Cisco
+  hosts: all
+  gather_facts: no
+  tasks:
+    - name: show version
+      ios_command:
+        commands:
+          - show version
+          
