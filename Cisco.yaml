@@ -6,7 +6,17 @@
     - name: show version
       ansible.netcommon.cli_command:
         command: show version
+      register: version_output
+
+    - name: print version
+      debug:
+        var: version_output.stdout
 
     - name: show ip
       ansible.netcommon.cli_command:
         command: show ip interface brief
+      register: ip_output
+
+    - name: print ip
+      debug:
+        var: ip_output.stdout
