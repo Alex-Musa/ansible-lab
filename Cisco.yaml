@@ -1,8 +1,12 @@
 - name: Test Cisco
   hosts: all
   gather_facts: no
-  collections:
-    - cisco.ios
+
+  pre_tasks:
+    - name: Install Cisco collection
+      ansible.builtin.command: >
+        ansible-galaxy collection install cisco.ios
+      changed_when: false
 
   tasks:
     - name: show version
