@@ -1,0 +1,21 @@
+- name: Cisco VLAN Automation
+  hosts: all
+  gather_facts: no
+
+  tasks:
+
+    - name: Get VLAN list
+      ansible.netcommon.cli_command:
+        command: show vlan brief
+      register: vlan_output
+
+    - name: Debug VLAN output
+      debug:
+        var: vlan_output.stdout
+
+    - name: Create VLAN 100 if not exists
+      ansible.netcommon.cli_config:
+        config: |
+          vlan 100
+          name AUTOMATION_VLAN
+      when: "'100' not in vlan_output.stdout"
