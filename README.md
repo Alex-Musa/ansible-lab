@@ -1,20 +1,43 @@
-# Ansible Network Automation Lab
+## Getting Started
 
-A hands-on network automation lab focused on Cisco infrastructure using Ansible and YAML.
+### Prerequisites
 
-## Features
-
-- Cisco network automation
-- VLAN configuration
-- Ansible dependency management
-- Infrastructure as Code
-
-## Technologies
-
+- Python 3
 - Ansible
-- Cisco IOS
-- YAML
+- SSH access to Cisco IOS devices
 
-## Author
+### Installation
 
-Alex Musa
+Clone the repository:
+
+```bash
+git clone https://github.com/Alex-Musa/ansible-lab.git
+cd ansible-lab
+```
+
+Install the required Ansible collections:
+
+```bash
+ansible-galaxy collection install -r requirements.yml
+```
+
+### Usage
+
+Create an inventory file and configure your lab device
+connection parameters.
+
+Validate playbook syntax before execution:
+
+```bash
+ansible-playbook Cisco_Vlan.yaml --syntax-check
+```
+
+Test all configuration changes in a lab environment
+before deploying to production.
+
+### Security
+
+- Never store passwords in plain text.
+- Use Ansible Vault for sensitive credentials.
+- Follow change management procedures.
+- Back up device configurations before making changes.
