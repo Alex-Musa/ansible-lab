@@ -17,4 +17,4 @@ A hands-on network automation lab focused on Cisco infrastructure using Ansible 
 
 ## Author
 
-Alex Musa | Senior Network Engineer
+Alex Musa
